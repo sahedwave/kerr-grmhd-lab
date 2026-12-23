@@ -65,7 +65,7 @@ class KerrMetric:
         z1 = 1 + (1-a*a)**(1/3)*((1+a)**(1/3)+(1-a)**(1/3))
         z2 = np.sqrt(3*a*a+z1*z1)
         sign = 1.0 if a >= 0 else -1.0
-        return self.mass*(3+z2-np.sqrt((3-z1)*(3+z1+2*z2)*sign))
+        return self.mass*(3+z2-sign*np.sqrt((3-z1)*(3+z1+2*z2)))
 
 def reference_black_hole() -> KerrMetric:
     """10-solar-mass reference hole, dimensionless spin 0.9, in geometrized units."""
