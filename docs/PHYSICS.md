@@ -31,7 +31,9 @@ The geodesic integrator uses the Hamiltonian H=1/2 g^{mu nu} p_mu p_nu. Timelike
 
 ## Accretion torus
 
-The torus utilities provide the constant-l effective potential and polytropic density relation used in analytic equilibrium construction. They are ingredients, not a complete Fishbone-Moncrief initial-data generator. Magnetic loop seeding, atmosphere prescription, 3-D perturbations, and equilibrium residual checks remain to be implemented.
+`build_fishbone_moncrief_torus` now constructs an axisymmetric, unmagnetized Fishbone-Moncrief equilibrium for a constant specific angular momentum. The angular momentum is fixed by the prograde circular-geodesic condition at the requested pressure-maximum radius. The inner zero-pressure surface defines W_in=ln(-u_t), and the relativistic polytropic EOS is inverted using h=exp(W_in-W), p=kappa*rho^Gamma, and h=1+Gamma*p/((Gamma-1)*rho). The returned arrays contain rho, pressure, internal-energy density and specific enthalpy on a (theta,r) grid.
+
+This is analytic hydrodynamic initial data, not a time-dependent accretion calculation. The `mass_proxy` property is a coordinate-grid integral and is not the proper rest mass; a proper-volume integral must include the spatial metric determinant and lapse/foliation convention. Magnetic-loop seeding, atmosphere prescription, 3-D perturbations, equilibrium residual checks, and evolution remain separate tasks.
 
 ## Validation required before scientific production runs
 
