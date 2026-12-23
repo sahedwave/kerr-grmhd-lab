@@ -41,8 +41,13 @@ class FishboneMoncriefTorus:
     @property
     def mass_proxy(self) -> float:
         """Coordinate-grid integral of rho; diagnostic only, not proper mass."""
-        return float(np.trapz(np.trapz(self.rho, self.r, axis=1),
-                            self.theta, axis=0))
+        radial_integral = np.sum(
+            0.5 * (self.rho[:, 1:] + self.rho[:, :-1]) * np.diff(self.r)[None, :],
+            axis=1,
+        )
+        return float(np.sum(
+            0.5 * (radial_integral[1:] + radial_integral[:-1]) * np.diff(self.theta)
+        ))
 
 
 def specific_angular_momentum_circular(
