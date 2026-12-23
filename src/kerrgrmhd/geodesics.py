@@ -14,7 +14,7 @@ def hamiltonian(metric: KerrMetric, y: np.ndarray) -> float:
     gi = metric.inverse_metric(x[1], x[2])
     return float(0.5*p @ gi @ p)
 
-def _rhs(metric: KerrMetric, _lam: float, y: np.ndarray) -> np.ndarray:
+def _rhs(_lam: float, y: np.ndarray, metric: KerrMetric) -> np.ndarray:
     x, p = y[:4], y[4:]
     gi = metric.inverse_metric(x[1], x[2])
     dx = gi @ p
