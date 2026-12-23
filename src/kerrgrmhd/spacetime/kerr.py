@@ -67,6 +67,35 @@ class KerrMetric:
         sign = 1.0 if a >= 0 else -1.0
         return self.mass*(3+z2-sign*np.sqrt((3-z1)*(3+z1+2*z2)))
 
+
+    def kerr_schild_metric(self, r: float, theta: float) -> np.ndarray:
+        """Ingoing Kerr-Schild spherical metric, regular at the future horizon.
+
+        Coordinates are (t_KS,r,theta,phi_KS), signature (-,+,+,+).
+        This is the horizon-penetrating metric intended for future 3+1 evolution.
+        """
+        a, m = self.spin, self.mass
+        s, st = self.sigma(r, theta), np.sin(theta)
+        f = 2*m*r/s
+        g = np.zeros((4, 4), dtype=float)
+        g[0, 0] = -(1-f)
+        g[0, 1] = g[1, 0] = f
+        g[0, 3] = g[3, 0] = -a*f*st**2
+        g[1, 1] = 1+f
+        g[1, 3] = g[3, 1] = -a*(1+f)*st**2
+        g[2, 2] = s
+        g[3, 3] = st**2*(r*r+a*a+a*a*f*st**2)
+        return g
+
+    def kerr_schild_3p1(self, r: float, theta: float):
+        """Return lapse alpha, contravariant shift beta^i, and spatial gamma_ij."""
+        g = self.kerr_schild_metric(r, theta)
+        gi = np.linalg.inv(g)
+        alpha = float(np.sqrt(-1.0/gi[0, 0]))
+        beta = -gi[0, 1:]/gi[0, 0]
+        gamma = g[1:, 1:].copy()
+        return alpha, beta, gamma
+
 def reference_black_hole() -> KerrMetric:
     """10-solar-mass reference hole, dimensionless spin 0.9, in geometrized units."""
     return KerrMetric(mass=1.0, spin=0.9)
