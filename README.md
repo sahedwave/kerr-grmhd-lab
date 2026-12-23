@@ -10,11 +10,11 @@ The repository is designed around:
 - Kerr spacetime geometry and invariant checks;
 - timelike/null geodesics and ray tracing;
 - relativistic hydrodynamic and ideal-GRMHD conservative variables;
-- initial-condition models for magnetized accretion tori;
+- analytic Fishbone-Moncrief hydrodynamic torus initial data (constant specific angular momentum);
 - radiation moment equations and transfer post-processing;
 - reproducible validation, diagnostics, and visualization.
 
-This repository distinguishes implemented and tested components from research modules that still require a production GRMHD backend. A Python framework is not, by itself, a validated production 3-D GRMHD solver. Production turbulent SANE/MAD simulations should be run with a validated code such as BHAC or Athena++ and analyzed through this framework until a solver backend passes the full validation suite.
+This repository distinguishes implemented and tested components from research modules that still require a production GRMHD backend. A Python framework is not, by itself, a validated production 3-D GRMHD solver. An analytic, unmagnetized Fishbone-Moncrief torus initializer and plotting example are now included. Production turbulent SANE/MAD simulations should be run with a validated code such as BHAC or Athena++ and analyzed through this framework until a solver backend passes the full validation suite.
 
 ## Quick start
 
@@ -25,6 +25,7 @@ python -m pip install -e ".[dev]"
 pytest
 python -m kerrgrmhd.cli inspect
 python -m kerrgrmhd.cli geodesic --r0 20 --nsteps 2000
+python examples/plot_fishbone_moncrief.py
 ```
 
 ## Coordinate and sign conventions
